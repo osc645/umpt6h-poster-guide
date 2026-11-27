@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UMPT6H Poster Presentation – Team Guide</title>
+<style>
+  :root {
+    --bg: #12141a; --panel: #1b1e27; --panel2: #222632; --line: #2e3342;
+    --text: #e6e8ee; --muted: #9aa1b2; --accent: #6ea8fe; --good: #4cc38a;
+    --warn: #f5b041; --bad: #f0626b; --chip: #2a3040;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 15px/1.5 "Segoe UI", system-ui, sans-serif; }
+  header { position: sticky; top: 0; z-index: 5; background: rgba(18,20,26,.96);
+           border-bottom: 1px solid var(--line); padding: 14px 24px 12px; backdrop-filter: blur(6px); }
+  header h1 { margin: 0; font-size: 20px; }
+  header .sub { color: var(--muted); font-size: 13px; margin-top: 2px; }
+  .bar { display: flex; align-items: center; gap: 12px; margin-top: 10px; }
+  .track { flex: 1; height: 10px; background: var(--chip); border-radius: 99px; overflow: hidden; }
+  .fill { height: 100%; width: 0; background: linear-gradient(90deg, var(--accent), var(--good)); transition: width .3s; }
+  .pct { font-variant-numeric: tabular-nums; min-width: 110px; text-align: right; color: var(--muted); font-size: 13px; }
+  .tools button { background: var(--chip); color: var(--text); border: 1px solid var(--line);
+                  border-radius: 6px; padding: 4px 10px; font-size: 12px; cursor: pointer; }
+  .tools button:hover { border-color: var(--accent); }
+  main { max-width: 1180px; margin: 0 auto; padding: 20px 24px 60px; }
+
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin-bottom: 18px; }
+  .fact { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+  .fact b { display: block; font-size: 20px; }
+  .fact span { color: var(--muted); font-size: 12px; }
+  .fact.red { border-color: var(--bad); } .fact.red b { color: var(--bad); }
+
+  .timeline { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; margin: 4px 0 22px; }
+  .wk { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 6px 4px;
+        font-size: 11px; text-align: center; color: var(--muted); min-height: 62px; }
+  .wk b { display: block; color: var(--text); font-size: 13px; }
+  .wk.prep { border-color: var(--warn); } .wk.prep b { color: var(--warn); }
+  .wk.pres { border-color: var(--bad); background: #2a1c20; } .wk.pres b { color: var(--bad); }
+  .wk.form { border-color: var(--accent); } .wk.form b { color: var(--accent); }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 14px; }
+  section { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 0; overflow: hidden; }
+  section h2 { margin: 0; font-size: 15px; padding: 12px 14px; background: var(--panel2);
+               display: flex; align-items: center; gap: 10px; cursor: pointer; user-select: none; }
+  section h2 .num { width: 24px; height: 24px; border-radius: 50%; background: var(--chip); display: grid;
+                    place-items: center; font-size: 12px; flex: none; }
+  section h2 .count { margin-left: auto; font-size: 12px; color: var(--muted); font-weight: 400; }
+  section.done h2 .num { background: var(--good); color: #0b1a12; }
+  section.collapsed ul, section.collapsed .note { display: none; }
+  ul { list-style: none; margin: 0; padding: 6px 8px 10px; }
+  li label { display: flex; gap: 10px; padding: 6px 6px; border-radius: 6px; cursor: pointer; align-items: flex-start; }
+  li label:hover { background: var(--panel2); }
+  input[type=checkbox] { appearance: none; width: 18px; height: 18px; margin-top: 2px; flex: none;
+                         border: 2px solid var(--muted); border-radius: 4px; display: grid; place-items: center; cursor: pointer; }
+  input[type=checkbox]:checked { background: var(--good); border-color: var(--good); }
+  input[type=checkbox]:checked::after { content: "✓"; color: #0b1a12; font-size: 13px; font-weight: 700; line-height: 1; }
+  li.checked .t { color: var(--muted); text-decoration: line-through; text-decoration-color: #555c6e; }
+  .src { font-size: 11px; color: var(--muted); background: var(--chip); border-radius: 4px; padding: 0 5px; margin-left: 4px; white-space: nowrap; }
+  .must { font-size: 10px; font-weight: 700; color: var(--bad); border: 1px solid var(--bad); border-radius: 4px; padding: 0 4px; margin-left: 4px; }
+  .opt { font-size: 10px; color: var(--accent); border: 1px solid var(--accent); border-radius: 4px; padding: 0 4px; margin-left: 4px; }
+  .note { margin: 0 14px 12px; padding: 8px 10px; border-left: 3px solid var(--warn); background: #2a2516; font-size: 13px; color: #f3dfb0; border-radius: 0 6px 6px 0; }
+  .note.blue { border-color: var(--accent); background: #18233a; color: #c9dcff; }
+
+  h3.part { margin: 28px 0 10px; font-size: 14px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+
+  /* poster layout diagram */
+  .layout { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; background: var(--panel); border: 1px solid var(--line);
+            border-radius: 12px; padding: 14px; }
+  .blk { border: 1.5px dashed var(--line); border-radius: 8px; padding: 8px 10px; font-size: 12.5px; color: var(--muted); }
+  .blk b { display: block; color: var(--text); font-size: 13px; }
+  .blk.full { grid-column: 1 / -1; }
+  .blk.sup { border-color: #3f7fd9; } .blk.dem { border-color: #2fa36f; }
+  .blk.vis { border-color: var(--warn); }
+
+  .bands { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .band { border-radius: 10px; padding: 10px 12px; font-size: 13px; border: 1px solid var(--line); background: var(--panel); }
+  .band b { display: block; font-size: 17px; }
+  .band:nth-child(1) b { color: #c98d5a; } .band:nth-child(2) b { color: var(--warn); }
+  .band:nth-child(3) b { color: var(--accent); } .band:nth-child(4) b { color: var(--good); }
+
+  .theories { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+  .th { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: 13px; }
+  .th b { display: block; margin-bottom: 4px; }
+  .th .tags span { display: inline-block; background: var(--chip); border-radius: 4px; padding: 1px 6px; margin: 2px 3px 0 0; font-size: 12px; }
+
+  footer { color: var(--muted); font-size: 12px; margin-top: 30px; }
+  @media print {
+    header { position: static; } section.collapsed ul { display: block; }
+    body { background: #fff; color: #000; } .tools { display: none; }
+  }
+  @media (max-width: 700px) { .timeline { grid-template-columns: repeat(6, 1fr); } .bands { grid-template-columns: 1fr 1fr; } }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); flex: none; margin-top: 8px; }
+  li label, section h2 { cursor: default; }
+  li label:hover { background: transparent; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Poster Presentation — Team Guide</h1>
+  <div class="sub">UMPT6H-30-1 Business &amp; Economic Environments · Business workshops 1–8 · Team guide (read-only)</div>
+</header>
+
+<main>
+  <div class="facts">
+    <div class="fact"><b>60%</b><span>of the module mark</span></div>
+    <div class="fact"><b>10 + 10 min</b><span>presentation + Q&amp;A / discussion</span></div>
+    <div class="fact"><b>2 theories</b><span>1 supply · 1 demand</span></div>
+    <div class="fact"><b>10+</b><span>academic sources cited</span></div>
+    <div class="fact"><b>1 page</b><span>digital poster, any size</span></div>
+    <div class="fact red"><b>Miss slot = fail</b><span>must attend &amp; present</span></div>
+  </div>
+
+  <div class="timeline" aria-label="Module weeks">
+    <div class="wk"><b>1</b>Intro &amp; markets</div>
+    <div class="wk"><b>2</b>Evidence &amp; groups</div>
+    <div class="wk form"><b>3</b>Form groups</div>
+    <div class="wk"><b>4</b>Inequality &amp; power</div>
+    <div class="wk"><b>5</b>Globalisation</div>
+    <div class="wk"><b>6</b>Politics &amp; history</div>
+    <div class="wk"><b>7</b>Technology</div>
+    <div class="wk"><b>8</b>Poster &amp; pres. skills</div>
+    <div class="wk prep"><b>9</b>Prep + feedback</div>
+    <div class="wk prep"><b>10</b>Poster ready</div>
+    <div class="wk pres"><b>11</b>Presentations</div>
+    <div class="wk pres"><b>12</b>Presentations</div>
+  </div>
+
+  <h3 class="part">What we need to cover</h3>
+  <div class="grid" id="lists">
+
+    <section data-id="group">
+      <h2><span class="num">1</span>Group &amp; logistics</h2>
+      <ul>
+        <li><label><span class="dot"></span><span>Group of 2–6 people formed <span class="src">W3 S9</span></span></label></li>
+        <li><label><span class="dot"></span><span>Tutor given all names <b>and</b> student numbers <span class="src">W3 S9</span></span></label></li>
+        <li><label><span class="dot"></span><span>Contact details swapped; housekeeping rules agreed (attend, deadlines, equal workload, no social loafing) <span class="src">W2 S16 · W4 S12</span></span></label></li>
+        <li><label><span class="dot"></span><span>Roles &amp; responsibilities split; written plan for who does what <span class="src">W6 S14 · W7 S15</span></span></label></li>
+        <li><label><span class="dot"></span><span>Presentation date &amp; time confirmed — attend <i>only</i> your allocated slot (wk 11 or 12) <span class="must">MUST</span> <span class="src">W7 S9 · W8 S11</span></span></label></li>
+        <li><label><span class="dot"></span><span>Attend weeks 9–10 workshops for tutor &amp; peer feedback <span class="src">W8 S12</span></span></label></li>
+        <li><label><span class="dot"></span><span>Poster finished by end of week 10 <span class="src">W6 S14</span></span></label></li>
+      </ul>
+    </section>
+
+    <section data-id="market">
+      <h2><span class="num">2</span>Market choice</h2>
+      <ul>
+        <li><label><span class="dot"></span><span>One <b>specific</b> market picked — consumer (e.g. coffee) or labour market (e.g. nurses, delivery drivers) <span class="must">MUST</span> <span class="src">W7 S10</span></span></label></li>
+        <li><label><span class="dot"></span><span>Sector <b>and</b> location stated (e.g. "UK coffee market") <span class="must">MUST</span> <span class="src">W7 S10</span></span></label></li>
+        <li><label><span class="dot"></span><span>Why this market matters socially / economically today <span class="src">W4 S13</span></span></label></li>
+        <li><label><span class="dot"></span><span>One clear story / key message agreed (exclusion, opportunity, injustice, change, power?) <span class="src">W4 S12–13</span></span></label></li>
+        <li><label><span class="dot"></span><span>Past → present → future of the market sketched <span class="src">W1 S15</span></span></label></li>
+      </ul>
+    </section>
+
+    <section data-id="sd">
+      <h2><span class="num">3</span>Supply &amp; demand dynamics</h2>
+      <ul>
+        <li><label><span class="dot"></span><span>Supply-side influences shown (raw materials, technology, global trade, labour, production costs) <span class="must">MUST</span> <span class="src">W7 S10</span></span></label></li>
+        <li><label><span class="dot"></span><span>Demand-side influences shown (preferences, income, social media trends, politics, inequality) <span class="must">MUST</span> <span class="src">W7 S10</span></span></label></li>
+        <li><label><span class="dot"></span><span>At least 3 supply + 3 demand factors mapped <span class="opt">TIP</span> <span class="src">W1 S15</span></span></label></li>
+        <li><label><span class="dot"></span><span>Price explained beyond supply &amp; demand — social, cultural, political, historical factors (embedded economics) <span class="src">W3 S2–5</span></span></label></li>
+        <li><label><span class="dot"></span><span>Real data used (e.g. ONS / government figures, prices, employment rates) <span class="src">W2 S6 · W4 S6</span></span></label></li>
+      </ul>
+    </section>
+
+    <section data-id="theory">
+      <h2><span class="num">4</span>Two theories — the core of the mark</h2>
+      <ul>
+        <li><label><span class="dot"></span><span>Theory 1 chosen from the lectures → explains something about <b>supply</b> <span class="must">MUST</span> <span class="src">W7 S11</span></span></label></li>
+        <li><label><span class="dot"></span><span>Theory 2 chosen from the lectures → explains something about <b>demand</b> <span class="must">MUST</span> <span class="src">W7 S11</span></span></label></li>
+        <li><label><span class="dot"></span><span><b>Explain</b> each theory in your own words</span></label></li>
+        <li><label><span class="dot"></span><span><b>Debates</b> — scholars who agree / disagree on its relevance</span></label></li>
+        <li><label><span class="dot"></span><span><b>Apply</b> — how it explains what is happening in your market, with examples</span></label></li>
+        <li><label><span class="dot"></span><span><b>Critically analyse</b> — strengths &amp; weaknesses in this market; what it misses</span></label></li>
+        <li><label><span class="dot"></span><span><b>Conclude</b> — how useful is it? Are other theories worth exploring?</span></label></li>
+      </ul>
+      <div class="note blue">Do all five steps for <b>both</b> theories. The difference between 50s and 70s is critique and links, not more description.</div>
+    </section>
+
+    <section data-id="evidence">
+      <h2><span class="num">5</span>Evidence &amp; referencing</h2>
+      <ul>
+        <li><label><span class="dot"></span><span>At least <b>10 academic sources</b> cited (on poster and/or in the talk) <span class="must">MUST</span> <span class="src">W7 S12</span></span></label></li>
+        <li><label><span class="dot"></span><span>In-text citations on the poster for key sources <span class="must">MUST</span> <span class="src">W7 S12</span></span></label></li>
+        <li><label><span class="dot"></span><span>Full Harvard reference list in a <b>separate document</b>, uploaded with the poster <span class="must">MUST</span> <span class="src">W7 S12</span></span></label></li>
+        <li><label><span class="dot"></span><span>Mix of source types: journal / book, policy / government / industry report, recent news <span class="src">W2 S6</span></span></label></li>
+        <li><label><span class="dot"></span><span>Each source checked: who wrote it, motive, credibility, how it is used <span class="src">W2 S7</span></span></label></li>
+        <li><label><span class="dot"></span><span>No essay mills, Wikipedia, anonymous blogs as academic evidence <span class="src">W2 S5, S12</span></span></label></li>
+      </ul>
+      <div class="note">Slides say "UWE Harvard". UWE switched its default to <b>Cite Them Right Harvard</b> from Sept 2026 — ask your tutor which one they mark against.</div>
+    </section>
+
+    <section data-id="design">
+      <h2><span class="num">6</span>Poster design</h2>
+      <ul>
+        <li><label><span class="dot"></span><span>Digital, one page (no size limit) <span class="must">MUST</span> <span class="src">W7 S12</span></span></label></li>
+        <li><label><span class="dot"></span><span>Visual summary — not text-heavy <span class="src">W7 S12</span></span></label></li>
+        <li><label><span class="dot"></span><span>Uses charts, diagrams, timelines, mind maps or infographics <span class="src">W7 S12</span></span></label></li>
+        <li><label><span class="dot"></span><span>Layout sketched: where the market intro, theory debates and visuals go <span class="src">W8 S4</span></span></label></li>
+        <li><label><span class="dot"></span><span>Compared against the example "UK Housing / Right to Buy" poster and the marking criteria <span class="src">W8 S5–6</span></span></label></li>
+        <li><label><span class="dot"></span><span>Format opens on a UWE PC &amp; projector (PowerPoint, image, Draw.io, Excalidraw) <span class="must">MUST</span> <span class="src">W7 S13</span></span></label></li>
+        <li><label><span class="dot"></span><span>Electronic copy of the poster submitted <span class="must">MUST</span> <span class="src">W1 S8</span></span></label></li>
+      </ul>
+    </section>
+
+    <section data-id="present">
+      <h2><span class="num">7</span>Presentation</h2>
+      <ul>
+        <li><label><span class="dot"></span><span>Talk fits 10 minutes; ready for 10 minutes of Q&amp;A <span class="src">W7 S12</span></span></label></li>
+        <li><label><span class="dot"></span><span>Everyone presents a part — marked <b>individually</b> on contribution &amp; understanding <span class="must">MUST</span> <span class="src">W7 S13</span></span></label></li>
+        <li><label><span class="dot"></span><span>Every member can explain both theories (Q&amp;A can go to anyone)</span></label></li>
+        <li><label><span class="dot"></span><span>Open with the market + the one thing to remember <span class="src">W8 S7</span></span></label></li>
+        <li><label><span class="dot"></span><span>Walk the poster in reading order; point at visuals, don't read text <span class="src">W8 S7</span></span></label></li>
+        <li><label><span class="dot"></span><span>Link theory + evidence to your own argument <span class="src">W8 S7</span></span></label></li>
+        <li><label><span class="dot"></span><span>Cue cards decided; group rehearsal booked; practised out loud &amp; to time <span class="src">W8 S8–9</span></span></label></li>
+        <li><label><span class="dot"></span><span>Voice, pace, eye contact, face the audience not the poster <span class="src">W8 S7</span></span></label></li>
+      </ul>
+    </section>
+
+    <section data-id="me">
+      <h2><span class="num">8</span>My personal readiness</h2>
+      <ul>
+        <li><label><span class="dot"></span><span>I can say the poster's main message in 1–2 sentences <span class="src">W8 S8</span></span></label></li>
+        <li><label><span class="dot"></span><span>I know my opening line and how I close</span></label></li>
+        <li><label><span class="dot"></span><span>I can talk through my visuals without reading</span></label></li>
+        <li><label><span class="dot"></span><span>I have practised out loud and to time</span></label></li>
+        <li><label><span class="dot"></span><span>I'm ready for "What is clear? What is missing?"</span></label></li>
+        <li><label><span class="dot"></span><span>I picked ONE thing to improve and wrote it down</span></label></li>
+      </ul>
+    </section>
+  </div>
+
+  <h3 class="part">Poster layout — based on the workshop 8 example</h3>
+  <div class="layout">
+    <div class="blk full"><b>Title + the story (1–2 sentences)</b>Market, sector, location; the one message to remember.</div>
+    <div class="blk full"><b>Current context</b>Background, key policy / event, why it matters now. Cited.</div>
+    <div class="blk sup"><b>SUPPLY</b>Factors + Theory 1: explain · debate · apply · critique</div>
+    <div class="blk dem"><b>DEMAND</b>Factors + Theory 2: explain · debate · apply · critique</div>
+    <div class="blk vis"><b>Visuals</b>Chart of real data, S&amp;D diagram, timeline or mind map</div>
+    <div class="blk"><b>Impact &amp; consequences</b>Who gains / loses; inequality &amp; power</div>
+    <div class="blk full"><b>Reflection / conclusion</b>How useful were the theories? What else could explain it? Future outlook. <span style="color:var(--muted)">(References → separate document)</span></div>
+  </div>
+
+  <h3 class="part">Marking bands</h3>
+  <div class="bands">
+    <div class="band"><b>40–49%</b>Pass — understands theory &amp; market, but describes more than analyses.</div>
+    <div class="band"><b>50–59%</b>Satisfactory — covers everything, limited critique, weak links.</div>
+    <div class="band"><b>60–69%</b>Good — applies theory clearly, includes critique, links it all together.</div>
+    <div class="band"><b>70%+</b>Excellent — integrates theory, critique &amp; analysis; multiple perspectives; strong visuals.</div>
+  </div>
+  <div class="note" style="margin:10px 0 0">You need 40%+ in <b>both</b> the poster and the case-study essay to pass the module. <span class="src">W1 S8</span></div>
+
+  <h3 class="part">Theory menu from the lectures (pick 1 supply + 1 demand)</h3>
+  <div class="theories">
+    <div class="th"><b>Inequality &amp; power (wk 4)</b><div class="tags"><span>Structural power</span><span>Disciplinary power</span><span>Relational power</span><span>Individual agency</span><span>Horizontal segregation</span><span>Cultural capital</span><span>Intersectionality</span></div></div>
+    <div class="th"><b>Globalisation (wk 5)</b><div class="tags"><span>Hyperglobalisation</span><span>Global value chains</span><span>Glocalisation</span><span>World systems theory</span><span>Global risk society</span></div></div>
+    <div class="th"><b>Politics &amp; history (wk 6)</b><div class="tags"><span>Institutions</span><span>Policy uncertainty</span><span>Productivism</span><span>Path dependence</span><span>Neoliberalism</span></div></div>
+    <div class="th"><b>Technology (wk 7)</b><div class="tags"><span>Creative destruction</span><span>Market structure</span><span>Network effects / platforms</span><span>Diffusion of innovation</span></div></div>
+    <div class="th"><b>Embedded economics (wk 1–3)</b><div class="tags"><span>Markets as social constructs</span><span>Embedded price</span></div></div>
+  </div>
+  <div class="note blue" style="margin:10px 0 0">The menu lists only names from the workshop slides. Check the lecture slides for the full theory list and the key authors for each one.</div>
+
+  <footer>Source: UMPT6H Business Workshops 1–8 (Blackboard, read 27 Nov 2026). "W7 S12" = workshop 7, slide 12.</footer>
+</main>
+
+</body>
+</html>
